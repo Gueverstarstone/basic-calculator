@@ -1,5 +1,8 @@
+let calculator = '';
+
 const body = document.getElementsByTagName('body')[0];
 body.style.backgroundColor = 'rosybrown';
+
 
 const button = document.querySelectorAll('button');
 button.forEach(btn => {
@@ -7,11 +10,6 @@ button.forEach(btn => {
   btn.style.color = 'white';
   btn.style.fontSize = '20px';
 });
-
-const display = document.getElementById('display');
-display.style.fontSize = '20px';
-display.style.padding = '10px';
-
 
 
 function addNumbers(num) {
@@ -24,91 +22,47 @@ numberButtons.forEach(btn => {
   btn.addEventListener('click', () => addNumbers(btn.textContent));
 });
 
-
-
-// document.getElementById('one').addEventListener('click', () =>{
-//   calculator += '1';
-//   console.log(calculator);
-// });
-
-// document.getElementById('two').addEventListener('click', () => {
-//   calculator += '2';
-//   console.log(calculator);
-// });
-
-// document.getElementById('three').addEventListener('click', () => {
-//   calculator += '3';
-//   console.log(calculator);
-// });
-
-document.getElementById('plus').addEventListener('click', () => {
-  calculator += ' + ';
+function addOperator(operator) {
+  calculator += `${operator}`;
   console.log(calculator);
-});
+}
 
-// document.getElementById('four').addEventListener('click', () => {
-//   calculator += '4';
-//   console.log(calculator);
-// });
+document.getElementById('plus').addEventListener('click', () => addOperator(' + '));
+document.getElementById('minus').addEventListener('click', () => addOperator(' - '));
+document.getElementById('multiply').addEventListener('click', () => addOperator(' * '));
+document.getElementById('divide').addEventListener('click', () => addOperator(' / '));
 
-// document.getElementById('five').addEventListener('click', () => {
-//   calculator += '5';
-//   console.log(calculator);
-// });
+function addDot() {
+  // Prevent multiple dots in the current number
+  const lastNumber = calculator.split(/[\+\-\*\/]/).pop().trim();
+  if (!lastNumber.includes('.')) { // ensures you can only have one dot per number
+    calculator += '.';
+    console.log(calculator);
+  }
+}
 
-// document.getElementById('six').addEventListener('click', () => {
-//   calculator += '6';
-//   console.log(calculator);
-// });
+document.getElementById('point').addEventListener('click', () => addDot());
 
-document.getElementById('minus').addEventListener('click', () => {
-  calculator += ' - ';
-  console.log(calculator);
-});
 
-// document.getElementById('seven').addEventListener('click', () => {
-//   calculator += '7';
-//   console.log(calculator);
-// });
 
-// document.getElementById('eight').addEventListener('click', () => {
-//   calculator += '8';
-//   console.log(calculator);
-// });
+function calculate() {
+  try {
+    calculator = eval(calculator);  // do the math
+    console.log(calculator);
+  } catch {
+    console.log("Error");
+  }
+}
 
-// document.getElementById('nine').addEventListener('click', () => {
-//   calculator += '9';
-//   console.log(calculator);
-// });
+document.getElementById('equals').addEventListener('click', calculate);
 
-document.getElementById('multiply').addEventListener('click', () => {
-  calculator += ' * ';
-  console.log(calculator);
-});
 
-// document.getElementById('zero').addEventListener('click', () => {
-//   calculator += '0';
-//   console.log(calculator);
-// });
 
-document.getElementById('point').addEventListener('click', () => {
-  calculator += ' . ';
-  console.log(calculator);
-});
 
-document.getElementById('equals').addEventListener('click', () => {
-  calculator = eval(calculator)
-  console.log(calculator);
-})
-
-document.getElementById('divide').addEventListener('click', () => {
-  calculator += ' / ';
-  console.log(calculator);
-});
-
-document.getElementById('btn-clear').addEventListener('click', () => {
+function clearCalculator() {
   calculator = '';
-  console.log('Cleared.');
-});
+  console.log('Cleared...');
+}
 
-let calculator = '';
+document.getElementById('btn-clear').addEventListener('click', clearCalculator);
+
